@@ -41,7 +41,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   overflow-x: hidden;
 }
 
@@ -99,9 +98,6 @@ p, a, span, td, th {
 .site-header {
   background-color: var(--surface);
   border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 0;
-  z-index: 50;
   width: 100%;
 }
 
@@ -129,6 +125,11 @@ p, a, span, td, th {
   padding: 0.25rem 0;
 }
 
+.logo span {
+  font-size: clamp(0.85rem, 0.75rem + 0.5vw, 1.15rem);
+  line-height: 1.2;
+}
+
 .logo-svg {
   color: var(--accent);
   flex-shrink: 0;
@@ -136,31 +137,97 @@ p, a, span, td, th {
   height: 28px;
 }
 
-.site-nav {
-  width: 100%;
-  background-color: var(--surface);
-  border-top: 1px solid var(--border);
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  min-width: 0;
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }
 
-.site-nav::-webkit-scrollbar {
+.header-phone-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 600;
+  font-size: clamp(0.9rem, 0.85rem + 0.4vw, 1.05rem);
+  min-height: 48px;
+  min-width: 48px;
+  padding: 0 0.5rem;
+  white-space: nowrap;
+}
+
+.header-phone-link:hover {
+  color: var(--accent);
+}
+
+.phone-icon {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.nav-details {
+  position: relative;
+}
+
+.menu-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--surface-alt2);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  color: var(--text);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.menu-summary::-webkit-details-marker {
   display: none;
+}
+
+.menu-summary:hover {
+  background-color: var(--splash);
+  color: var(--splash-text);
+  border-color: var(--splash);
+}
+
+.hamburger-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.site-nav {
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  right: 0;
+  width: min(20rem, calc(100vw - 2rem));
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 0.75rem;
+  z-index: 100;
+  box-shadow: 0 10px 30px var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
+}
+
+.nav-details[open] .site-nav {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
 }
 
 .site-nav .nav-list {
   list-style: none;
   display: flex;
-  gap: 0.5rem;
-  padding: 0.5rem clamp(1rem, 3vw, 1.5rem);
-  min-width: max-content;
-}
-
-.site-nav li {
-  scroll-snap-align: start;
+  flex-direction: column;
+  gap: 0.25rem;
 }
 
 .site-nav a {
@@ -168,13 +235,11 @@ p, a, span, td, th {
   color: var(--text);
   font-size: 1rem;
   font-weight: 500;
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  justify-content: center;
   min-height: 48px;
-  min-width: 48px;
   padding: 0 1rem;
-  border-radius: 9999px;
+  border-radius: 12px;
   transition: background-color 0.2s, color 0.2s;
 }
 
@@ -183,12 +248,16 @@ p, a, span, td, th {
   background-color: var(--splash);
 }
 
-.header-action .btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  min-width: 48px;
+@media (prefers-color-scheme: dark) {
+  .site-nav {
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav {
+    transition: none;
+  }
 }
 
 .btn-pill {
@@ -718,49 +787,6 @@ a:focus-visible, button:focus-visible {
 }
 
 @media (min-width: 900px) {
-  .site-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0.5rem clamp(1rem, 3vw, 1.5rem);
-  }
-
-  .header-inner {
-    padding: 0.5rem 0;
-    margin: 0;
-    max-width: none;
-    width: auto;
-  }
-
-  .site-nav {
-    display: block;
-    width: auto;
-    background-color: transparent;
-    border-top: none;
-    overflow-x: visible;
-  }
-
-  .site-nav .nav-list {
-    padding: 0;
-    gap: 1.5rem;
-    min-width: 0;
-  }
-
-  .site-nav a {
-    min-height: 48px;
-    min-width: 48px;
-    padding: 0 0.5rem;
-    border-radius: 0;
-  }
-
-  .header-action .btn {
-    display: inline-flex;
-  }
-
-  .mobile-sticky-bar {
-    display: none;
-  }
-
   .site-footer {
     padding-bottom: 2rem;
   }
