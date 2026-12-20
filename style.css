@@ -42,6 +42,7 @@
 
 html {
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -51,10 +52,10 @@ body {
   line-height: 1.6;
   font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
   overflow-x: hidden;
+  overflow-x: clip;
   min-width: 320px;
   max-width: 2560px;
   margin: 0 auto;
-  padding-bottom: 5rem;
   overflow-wrap: anywhere;
 }
 
@@ -96,9 +97,16 @@ p, a, span, td, th {
 }
 
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
   background-color: var(--surface);
   border-bottom: 1px solid var(--border);
   width: 100%;
+}
+
+section[id] {
+  scroll-margin-top: 6.25rem;
 }
 
 .header-inner {
@@ -130,44 +138,46 @@ p, a, span, td, th {
   line-height: 1.2;
 }
 
-.logo-svg {
-  color: var(--accent);
+.logo-img {
+  display: block;
   flex-shrink: 0;
-  width: 28px;
-  height: 28px;
+  width: auto;
+  height: 56px;
+}
+
+/* Na úzkych displejoch zmenšíme logo a názov, aby sa zmestili vedľa menu */
+@media (max-width: 559px) {
+  .header-inner {
+    gap: 0.5rem;
+  }
+
+  .logo {
+    gap: 0.4rem;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .logo-img {
+    height: 48px;
+  }
+
+  .logo .logo-text {
+    font-size: 0.95rem;
+    line-height: 1.2;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .logo-img {
+    filter: brightness(0) invert(1);
+  }
 }
 
 .header-right {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.75rem;
-}
-
-.header-phone-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  text-decoration: none;
-  color: var(--text);
-  font-weight: 600;
-  font-size: clamp(0.9rem, 0.85rem + 0.4vw, 1.05rem);
-  min-height: 48px;
-  min-width: 48px;
-  padding: 0 0.5rem;
-  white-space: nowrap;
-}
-
-.header-phone-link:hover {
-  color: var(--accent);
-}
-
-.phone-icon {
-  color: var(--accent);
-  flex-shrink: 0;
-}
-
-.nav-details {
-  position: relative;
 }
 
 .menu-summary {
@@ -182,11 +192,31 @@ p, a, span, td, th {
   border: 1px solid var(--border);
   cursor: pointer;
   color: var(--text);
+  text-decoration: none;
   transition: background-color 0.2s, color 0.2s;
 }
 
-.menu-summary::-webkit-details-marker {
+.menu-close {
   display: none;
+}
+
+body:has(#site-nav:target) .menu-open {
+  display: none;
+}
+
+body:has(#site-nav:target) .menu-close {
+  display: flex;
+}
+
+.nav-backdrop {
+  display: none;
+}
+
+body:has(#site-nav:target) .nav-backdrop {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 45;
 }
 
 .menu-summary:hover {
@@ -217,7 +247,7 @@ p, a, span, td, th {
   transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
 }
 
-.nav-details[open] .site-nav {
+.site-nav:target {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
@@ -244,7 +274,7 @@ p, a, span, td, th {
 }
 
 .site-nav a:hover {
-  color: var(--accent);
+  color: var(--splash-text);
   background-color: var(--splash);
 }
 
@@ -269,7 +299,7 @@ p, a, span, td, th {
   text-decoration: none;
   font-weight: 600;
   text-align: center;
-  transition: transform 0.2s, background-color 0.2s, box-shadow: 0.2s;
+  transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
   cursor: pointer;
   border: 2px solid transparent;
   min-height: 48px;
@@ -295,12 +325,13 @@ p, a, span, td, th {
 
 .btn-outline:hover {
   background-color: var(--splash);
+  color: var(--splash-text);
   transform: translateY(-2px);
 }
 
 .hero-section {
   background-color: var(--surface-alt);
-  padding: clamp(3rem, 6dvh, 5rem) 0 clamp(4rem, 8dvh, 6rem);
+  padding: clamp(1.75rem, 5dvh, 5rem) 0 clamp(2rem, 6dvh, 6rem);
 }
 
 .hero-container {
@@ -309,7 +340,7 @@ p, a, span, td, th {
   padding: 0 clamp(1rem, 3vw, 1.5rem);
   display: grid;
   grid-template-columns: 1fr;
-  gap: clamp(2rem, 5vw, 3rem);
+  gap: clamp(1.5rem, 4dvh, 3rem);
   align-items: center;
   min-width: 0;
 }
@@ -317,13 +348,13 @@ p, a, span, td, th {
 .hero-content {
   display: flex;
   flex-direction: column;
-  gap: clamp(1rem, 2.5vw, 1.5rem);
+  gap: clamp(0.75rem, 2dvh, 1.5rem);
   min-width: 0;
 }
 
 .hero-title {
-  font-size: clamp(2rem, 1.6rem + 2.5vw, 3.5rem);
-  line-height: 1.15;
+  font-size: clamp(1.75rem, min(4.5vw, 5.8dvh), 3.5rem);
+  line-height: 1.12;
   color: var(--text);
   max-width: 25ch;
 }
@@ -339,7 +370,7 @@ p, a, span, td, th {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
-  margin-top: 0.5rem;
+  margin-top: 0.25rem;
   min-width: 0;
 }
 
@@ -348,15 +379,15 @@ p, a, span, td, th {
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: min(320px, 60dvh);
+  min-height: min(320px, 42dvh);
   min-width: 0;
   width: 100%;
 }
 
 .blob-bg {
   position: absolute;
-  width: min(280px, 80vw);
-  height: min(280px, 80vw);
+  width: min(280px, 80vw, 34dvh);
+  height: min(280px, 80vw, 34dvh);
   background-color: var(--splash);
   border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
   animation: floatBlob 8s ease-in-out infinite alternate;
@@ -376,7 +407,7 @@ p, a, span, td, th {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 380px;
+  max-width: min(380px, 38dvh);
   height: auto;
   color: var(--text);
 }
@@ -394,7 +425,7 @@ p, a, span, td, th {
 }
 
 .services-section, .team-section, .hours-section, .contact-section {
-  padding: clamp(3rem, 6dvh, 5rem) 0;
+  padding: clamp(1.25rem, 4dvh, 5rem) 0;
   min-width: 0;
 }
 
@@ -417,16 +448,16 @@ p, a, span, td, th {
 .section-header {
   text-align: center;
   max-width: 700px;
-  margin: 0 auto clamp(2rem, 5vw, 3rem);
+  margin: 0 auto clamp(1rem, 3dvh, 3rem);
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: clamp(0.5rem, 1.5dvh, 0.75rem);
   padding: 0 clamp(1rem, 3vw, 1.5rem);
   min-width: 0;
 }
 
 .section-header h2 {
-  font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+  font-size: clamp(1.5rem, min(1.4rem + 1.5vw, 5.6dvh), 2.5rem);
   color: var(--text);
 }
 
@@ -556,7 +587,9 @@ p, a, span, td, th {
   min-width: 0;
 }
 
-.holiday-notice h3 {
+.holiday-notice .holiday-title {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-weight: 700;
   font-size: clamp(1.05rem, 1rem + 0.25vw, 1.15rem);
   margin-bottom: 0.5rem;
   color: var(--text);
@@ -568,12 +601,27 @@ p, a, span, td, th {
   max-width: 70ch;
 }
 
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.5rem, 1.5dvh, 1rem);
+  align-items: stretch;
+  min-width: 0;
+}
+
+.hero-right .holiday-notice {
+  margin: 0;
+  max-width: none;
+  background-color: var(--surface);
+  padding: clamp(0.85rem, 2dvh, 1.5rem) clamp(1rem, 2.5vw, 2rem);
+}
+
 .hours-card {
   background-color: var(--surface);
   border-radius: 28px;
   max-width: 650px;
   margin: 0 auto;
-  padding: clamp(1.5rem, 4vw, 2.5rem);
+  padding: clamp(1rem, 3dvh, 2.5rem);
   box-shadow: 0 4px 20px var(--shadow);
   border: 1px solid var(--border);
   min-width: 0;
@@ -593,7 +641,13 @@ p, a, span, td, th {
 }
 
 .hours-table caption {
-  display: none;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .hours-table tr {
@@ -605,7 +659,7 @@ p, a, span, td, th {
 }
 
 .hours-table th, .hours-table td {
-  padding: clamp(0.75rem, 2vw, 1rem) 0.5rem;
+  padding: clamp(0.5rem, 1.6dvh, 1rem) 0.5rem;
   font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.05rem);
   text-align: left;
   font-weight: normal;
@@ -619,9 +673,33 @@ p, a, span, td, th {
   white-space: nowrap;
 }
 
+/* Na malých telefonoch: deň nad časmi, bez vodorovného posúvania */
+@media (max-width: 479px) {
+  .hours-table {
+    min-width: 0;
+  }
+
+  .hours-table th,
+  .hours-table td {
+    display: block;
+    white-space: normal;
+    padding: 0.25rem 0.5rem;
+  }
+
+  .hours-table th {
+    padding-top: 0.85rem;
+  }
+
+  .hours-table td {
+    padding-top: 0;
+    padding-bottom: 0.85rem;
+    text-align: left;
+  }
+}
+
 .hours-emergency {
-  margin-top: 1.5rem;
-  padding-top: 1rem;
+  margin-top: clamp(0.75rem, 2dvh, 1.5rem);
+  padding-top: clamp(0.5rem, 1.5dvh, 1rem);
   border-top: 1px dashed var(--border);
   text-align: center;
   font-weight: 600;
@@ -683,10 +761,16 @@ p, a, span, td, th {
   min-width: 0;
 }
 
+.contact-info a.btn {
+  display: inline-flex;
+  line-height: 1.2;
+}
+
 .contact-buttons-wrap .btn {
   min-height: 48px;
   min-width: 48px;
   padding: 0.75rem 1.25rem;
+  flex: 0 1 auto;
 }
 
 .contact-card-box h3 {
@@ -751,28 +835,18 @@ p, a, span, td, th {
   flex-shrink: 0;
 }
 
-.mobile-sticky-bar {
-  display: block;
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background-color: var(--surface);
-  border-top: 1px solid var(--border);
-  padding: 0.75rem clamp(1rem, 3vw, 1.5rem);
-  padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0));
-  z-index: 99;
-  box-shadow: 0 -4px 20px var(--shadow);
-  min-width: 0;
+.footer-legal {
+  max-width: 52rem;
+  margin: 0.5rem 0 0;
 }
 
-.mobile-call-btn {
-  display: flex;
+.footer-cookie {
   width: 100%;
-  text-align: center;
-  min-height: 48px;
-  align-items: center;
-  justify-content: center;
+  max-width: 52rem;
+  margin: 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.95em;
 }
 
 a:focus-visible, button:focus-visible {
