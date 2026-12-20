@@ -54,7 +54,6 @@ body {
   min-width: 320px;
   max-width: 2560px;
   margin: 0 auto;
-  padding-bottom: 5rem;
   overflow-wrap: anywhere;
 }
 
@@ -130,11 +129,28 @@ p, a, span, td, th {
   line-height: 1.2;
 }
 
-.logo-svg {
-  color: var(--accent);
+.logo-img {
+  display: block;
   flex-shrink: 0;
-  width: 28px;
-  height: 28px;
+  width: auto;
+  height: 56px;
+}
+
+/* Na úzkych displejoch je v hlavičke len obrázok loga; názov je v aria-label */
+@media (max-width: 559px) {
+  .logo span {
+    display: none;
+  }
+
+  .logo-img {
+    height: 52px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .logo-img {
+    filter: brightness(0) invert(1);
+  }
 }
 
 .header-right {
@@ -749,30 +765,6 @@ p, a, span, td, th {
 .footer-fb-icon {
   color: var(--accent);
   flex-shrink: 0;
-}
-
-.mobile-sticky-bar {
-  display: block;
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background-color: var(--surface);
-  border-top: 1px solid var(--border);
-  padding: 0.75rem clamp(1rem, 3vw, 1.5rem);
-  padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0));
-  z-index: 99;
-  box-shadow: 0 -4px 20px var(--shadow);
-  min-width: 0;
-}
-
-.mobile-call-btn {
-  display: flex;
-  width: 100%;
-  text-align: center;
-  min-height: 48px;
-  align-items: center;
-  justify-content: center;
 }
 
 a:focus-visible, button:focus-visible {
