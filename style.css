@@ -136,14 +136,25 @@ p, a, span, td, th {
   height: 56px;
 }
 
-/* Na úzkych displejoch je v hlavičke len obrázok loga; názov je v aria-label */
+/* Na úzkych displejoch zmenšíme logo a názov, aby sa zmestili vedľa menu */
 @media (max-width: 559px) {
-  .logo span {
-    display: none;
+  .header-inner {
+    gap: 0.5rem;
+  }
+
+  .logo {
+    gap: 0.4rem;
+    flex: 1 1 auto;
+    min-width: 0;
   }
 
   .logo-img {
-    height: 52px;
+    height: 48px;
+  }
+
+  .logo .logo-text {
+    font-size: 0.95rem;
+    line-height: 1.2;
   }
 }
 
@@ -157,29 +168,6 @@ p, a, span, td, th {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-}
-
-.header-phone-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  text-decoration: none;
-  color: var(--text);
-  font-weight: 600;
-  font-size: clamp(0.9rem, 0.85rem + 0.4vw, 1.05rem);
-  min-height: 48px;
-  min-width: 48px;
-  padding: 0 0.5rem;
-  white-space: nowrap;
-}
-
-.header-phone-link:hover {
-  color: var(--accent);
-}
-
-.phone-icon {
-  color: var(--accent);
-  flex-shrink: 0;
 }
 
 .nav-details {
@@ -633,6 +621,30 @@ p, a, span, td, th {
   font-weight: 600;
   color: var(--accent);
   white-space: nowrap;
+}
+
+/* Na malých telefonoch: deň nad časmi, bez vodorovného posúvania */
+@media (max-width: 479px) {
+  .hours-table {
+    min-width: 0;
+  }
+
+  .hours-table th,
+  .hours-table td {
+    display: block;
+    white-space: normal;
+    padding: 0.25rem 0.5rem;
+  }
+
+  .hours-table th {
+    padding-top: 0.85rem;
+  }
+
+  .hours-table td {
+    padding-top: 0;
+    padding-bottom: 0.85rem;
+    text-align: left;
+  }
 }
 
 .hours-emergency {
