@@ -881,3 +881,123 @@ a:focus-visible, button:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+
+/* ===== Ručné prepínanie svetlého a tmavého vzhľadu (bez JavaScriptu) ===== */
+.visually-hidden,
+.theme-checkbox {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.theme-checkbox {
+  opacity: 0;
+}
+
+.theme-btn {
+  display: none;
+}
+
+.theme-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.theme-btn .icon-sun {
+  display: none;
+}
+
+.theme-checkbox:focus-visible + .theme-btn {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .theme-btn .icon-moon {
+    display: none;
+  }
+
+  .theme-btn .icon-sun {
+    display: block;
+  }
+}
+
+@supports selector(:has(*)) {
+  .theme-btn {
+    display: flex;
+  }
+
+  :root:has(#theme-toggle:checked) {
+    color-scheme: dark;
+    --bg: #0F1A1D;
+    --surface: #16262A;
+    --surface-alt: #16262A;
+    --surface-alt2: #16262A;
+    --border: #22353A;
+    --text: #EAF2F3;
+    --text-secondary: #A9BBBE;
+    --accent: #85CED1;
+    --accent-hover: #95D9DC;
+    --accent-text: #0B1416;
+    --splash: rgba(133, 206, 209, 0.25);
+    --splash-text: #EAF2F3;
+    --focus: #85CED1;
+    --shadow: rgba(0, 0, 0, 0.3);
+  }
+
+  :root:has(#theme-toggle:checked) .logo-img {
+    filter: brightness(0) invert(1);
+  }
+
+  :root:has(#theme-toggle:checked) .site-nav {
+    box-shadow: none;
+  }
+
+  :root:has(#theme-toggle:checked) .theme-btn .icon-moon {
+    display: none;
+  }
+
+  :root:has(#theme-toggle:checked) .theme-btn .icon-sun {
+    display: block;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:has(#theme-toggle:checked) {
+      color-scheme: light;
+      --bg: #FFFFFF;
+      --surface: #FFFFFF;
+      --surface-alt: #E8F5F6;
+      --surface-alt2: #F2F4F5;
+      --border: #E3E8E9;
+      --text: #2B3438;
+      --text-secondary: #5B676B;
+      --accent: #1F6F78;
+      --accent-hover: #1A5F68;
+      --accent-text: #FFFFFF;
+      --splash: #85CED1;
+      --splash-text: #12292D;
+      --focus: #1F6F78;
+      --shadow: rgba(43, 52, 56, 0.08);
+    }
+
+    :root:has(#theme-toggle:checked) .logo-img {
+      filter: none;
+    }
+
+    :root:has(#theme-toggle:checked) .site-nav {
+      box-shadow: 0 10px 30px var(--shadow);
+    }
+
+    :root:has(#theme-toggle:checked) .theme-btn .icon-moon {
+      display: block;
+    }
+
+    :root:has(#theme-toggle:checked) .theme-btn .icon-sun {
+      display: none;
+    }
+  }
+}
