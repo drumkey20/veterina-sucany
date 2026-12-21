@@ -424,7 +424,7 @@ body:has(#site-nav:target) .nav-backdrop {
 }
 
 .services-section, .team-section, .hours-section, .contact-section {
-  padding: clamp(1.25rem, 4dvh, 5rem) 0;
+  padding: clamp(1rem, 3.4dvh, 5rem) 0;
   min-width: 0;
 }
 
@@ -447,7 +447,7 @@ body:has(#site-nav:target) .nav-backdrop {
 .section-header {
   text-align: center;
   max-width: 700px;
-  margin: 0 auto clamp(1rem, 3dvh, 3rem);
+  margin: 0 auto clamp(0.75rem, 2.4dvh, 3rem);
   display: flex;
   flex-direction: column;
   gap: clamp(0.5rem, 1.5dvh, 0.75rem);
@@ -522,11 +522,12 @@ body:has(#site-nav:target) .nav-backdrop {
 
 .team-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   gap: clamp(1.25rem, 3vw, 2rem);
-  max-width: 750px;
+  max-width: 1000px;
   margin: 0 auto;
   padding: 0 clamp(1rem, 3vw, 1.5rem);
+  list-style: none;
   min-width: 0;
 }
 
@@ -620,7 +621,7 @@ body:has(#site-nav:target) .nav-backdrop {
   border-radius: 28px;
   max-width: 32rem;
   margin: 0 auto;
-  padding: clamp(1rem, 3dvh, 2rem) clamp(1.25rem, 5vw, 2.25rem);
+  padding: clamp(0.9rem, 2.8dvh, 2.5rem) clamp(1.25rem, 5vw, 2.25rem);
   box-shadow: 0 4px 20px var(--shadow);
   border: 1px solid var(--border);
   min-width: 0;
@@ -659,7 +660,7 @@ body:has(#site-nav:target) .nav-backdrop {
 }
 
 .hours-table th, .hours-table td {
-  padding: clamp(0.5rem, 1.6dvh, 1rem) 0.5rem;
+  padding: clamp(0.4rem, 1.4dvh, 1rem) 0.5rem;
   font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.05rem);
   text-align: left;
   font-weight: normal;
@@ -698,16 +699,39 @@ body:has(#site-nav:target) .nav-backdrop {
 }
 
 .hours-emergency {
-  margin-top: clamp(0.75rem, 2dvh, 1.5rem);
-  padding-top: clamp(0.5rem, 1.5dvh, 1rem);
+  margin-top: clamp(0.6rem, 1.6dvh, 1.25rem);
+  padding-top: clamp(0.4rem, 1.2dvh, 0.85rem);
   border-top: 1px dashed var(--border);
   text-align: center;
   font-weight: 600;
   font-size: clamp(0.9rem, 0.85rem + 0.25vw, 0.95rem);
+  line-height: 1.35;
   color: var(--text-secondary);
   max-width: 70ch;
   margin-left: auto;
   margin-right: auto;
+}
+
+.hours-emergency p {
+  margin: 0;
+}
+
+.hours-emergency .hours-after {
+  margin-top: 0.4rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--border);
+  font-weight: 400;
+}
+
+.hours-emergency .hours-after a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.hours-emergency .hours-after a:hover {
+  text-decoration: underline;
 }
 
 .contact-grid {
@@ -723,10 +747,10 @@ body:has(#site-nav:target) .nav-backdrop {
 .contact-info, .contact-card-box {
   background-color: var(--surface);
   border-radius: 28px;
-  padding: clamp(1.5rem, 4vw, 2.5rem);
+  padding: clamp(1rem, 3dvh, 2.5rem) clamp(1.5rem, 4vw, 2.5rem);
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: clamp(0.5rem, 1.6dvh, 1.25rem);
   box-shadow: 0 4px 20px var(--shadow);
   border: 1px solid var(--border);
   min-width: 0;
@@ -757,7 +781,7 @@ body:has(#site-nav:target) .nav-backdrop {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 0.5rem;
+  margin-top: 0.25rem;
   min-width: 0;
 }
 
