@@ -619,9 +619,9 @@ body:has(#site-nav:target) .nav-backdrop {
 .hours-card {
   background-color: var(--surface);
   border-radius: 28px;
-  max-width: 650px;
+  max-width: 32rem;
   margin: 0 auto;
-  padding: clamp(1rem, 3dvh, 2.5rem);
+  padding: clamp(1rem, 3dvh, 2rem) clamp(1.25rem, 5vw, 2.25rem);
   box-shadow: 0 4px 20px var(--shadow);
   border: 1px solid var(--border);
   min-width: 0;
@@ -640,7 +640,8 @@ body:has(#site-nav:target) .nav-backdrop {
   min-width: 280px;
 }
 
-.hours-table caption {
+.hours-table caption,
+.hours-table thead {
   position: absolute;
   width: 1px;
   height: 1px;
