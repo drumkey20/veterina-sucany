@@ -403,13 +403,12 @@ body:has(#site-nav:target) .nav-backdrop {
   }
 }
 
-.pet-illustration {
+.hero-illustration-wrapper .hero-logo {
   position: relative;
   z-index: 2;
-  width: 100%;
-  max-width: min(380px, 38dvh);
-  height: auto;
-  color: var(--text);
+  width: auto;
+  max-width: 100%;
+  height: min(220px, 64vw, 28dvh);
 }
 
 .wave-divider {
