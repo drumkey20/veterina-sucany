@@ -14,4 +14,4 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-Sitemap: https://veterinasucany.ddns.net/sitemap.xml
+Sitemap: https://veterinasucany.pages.dev/sitemap.xml
