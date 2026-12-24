@@ -1,0 +1,21 @@
+# Veterinárna ambulancia Sučany – MVDr. Janka Blahušiaková
+
+> Veterinárna ambulancia v Sučanoch zameraná na prevenciu a očkovanie, chirurgiu, stomatológiu, USG a RTG diagnostiku, vrátane výjazdov aj ku koňom.
+
+## Základné údaje
+- **Web:** https://veterinasucany.ddns.net/
+- **Telefón:** +421 904 860 511
+- **E-mail:** blahusiakovaja@gmail.com
+- **Lokalita:** Ďurka Langsfelda 612/47, 038 52 Sučany
+- **Ordinačné hodiny:**
+  - Pondelok až štvrtok: 8:30–12:00 a 14:00–17:00
+  - Piatok: 8:30–12:00
+  - Sobota: 9:00–10:00
+  - Pohotovosť: mimo ordinačných hodín do 22:00 po telefonickej dohode
+
+## Sekcie na stránke
+- [Úvod](https://veterinasucany.ddns.net/#uvod)
+- [Služby](https://veterinasucany.ddns.net/#sluzby): prevencia a očkovanie, chirurgia, stomatológia, USG a RTG, výjazdy ku koňom
+- [Tím](https://veterinasucany.ddns.net/#tim)
+- [Ordinačné hodiny](https://veterinasucany.ddns.net/#hodiny)
+- [Kontakt](https://veterinasucany.ddns.net/#kontakt)

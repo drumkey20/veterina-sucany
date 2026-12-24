@@ -1,4 +1,17 @@
 User-agent: *
 Allow: /
 
+# Výslovne povolené AI crawlery pre vyhľadávanie a citovanie
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
 Sitemap: https://veterinasucany.ddns.net/sitemap.xml
