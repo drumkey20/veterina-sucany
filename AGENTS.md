@@ -18,3 +18,4 @@
 ## Bezpečnosť
 - Nikdy nečítaj, nekopíruj ani nemeň `.env`, SSH kľúče ani súbory mimo priečinka projektu.
 - Po úprave nevypisuj celé súbory do chatu.
+- Výnimka: `<script type="application/ld+json">` nie je JavaScript, nemaž ho.
